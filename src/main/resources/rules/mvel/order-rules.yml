@@ -1,0 +1,47 @@
+---
+# MVEL 订单处理规则定义文件
+
+# 规则1: 大额订单折扣
+- name: "LargeOrderDiscountRule"
+  description: "订单金额超过500元，减50"
+  priority: 1
+  condition: "order.originalAmount.compareTo(new java.math.BigDecimal('500')) >= 0"
+  actions:
+    - "order.applyDiscount(new java.math.BigDecimal('50'), '大额订单折扣（MVEL）');"
+    - "System.out.println('[MVEL-YAML] 订单 ' + order.orderId + ' 满500减50');"
+
+# 规则2: VIP客户折扣
+- name: "VipDiscountRule"
+  description: "VIP客户额外9折"
+  priority: 2
+  condition: "order.vipCustomer == true"
+  actions:
+    - "java.math.BigDecimal discount = order.originalAmount.multiply(new java.math.BigDecimal('0.1')).setScale(2, java.math.RoundingMode.HALF_UP);"
+    - "order.applyDiscount(discount, 'VIP折扣（MVEL）');"
+    - "System.out.println('[MVEL-YAML] VIP客户订单 ' + order.orderId + ' 额外9折，优惠: ' + discount);"
+
+# 规则3: 多件折扣
+- name: "MultiItemDiscountRule"
+  description: "购买超过10件商品，减30"
+  priority: 3
+  condition: "order.itemCount >= 10"
+  actions:
+    - "order.applyDiscount(new java.math.BigDecimal('30'), '多件折扣（MVEL）');"
+    - "System.out.println('[MVEL-YAML] 订单 ' + order.orderId + ' 购买' + order.itemCount + '件商品，减30');"
+
+# 规则4: 小订单免运费处理（模拟）
+- name: "SmallOrderShippingRule"
+  description: "小订单提示运费信息"
+  priority: 4
+  condition: "order.originalAmount.compareTo(new java.math.BigDecimal('100')) < 0"
+  actions:
+    - "System.out.println('[MVEL-YAML] 订单 ' + order.orderId + ' 金额较小（' + order.originalAmount + '），建议凑单免运费');"
+
+# 规则5: 计算最终金额
+- name: "CalculateFinalAmountRule"
+  description: "计算订单最终金额"
+  priority: 100
+  condition: "true"  # 始终执行
+  actions:
+    - "order.calculateFinalAmount();"
+    - "System.out.println('[MVEL-YAML] 订单 ' + order.orderId + ' 最终金额: ' + order.finalAmount);"

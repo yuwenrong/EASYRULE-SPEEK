@@ -1,0 +1,50 @@
+---
+# MVEL 人员审核规则定义文件
+# 使用 MVEL 表达式定义复杂的业务规则
+
+# 规则1: 成年人判断
+- name: "AdultCheckRule"
+  description: "检查是否为成年人（>=18岁）"
+  priority: 1
+  condition: "person.age >= 18"
+  actions:
+    - "person.adult = true;"
+    - "System.out.println('[MVEL-YAML] ' + person.name + ' 是成年人，年龄: ' + person.age);"
+
+# 规则2: 未成年人特殊处理
+- name: "MinorSpecialHandlingRule"
+  description: "未成年人需要监护人确认"
+  priority: 2
+  condition: "person.age < 18"
+  actions:
+    - "person.adult = false;"
+    - "person.remarks = '未成年人需监护人确认';"
+    - "System.out.println('[MVEL-YAML] ' + person.name + ' 是未成年人，年龄: ' + person.age + '，需要监护人');"
+
+# 规则3: 高龄优惠
+- name: "SeniorDiscountRule"
+  description: "60岁以上享受优惠"
+  priority: 3
+  condition: "person.age >= 60"
+  actions:
+    - "person.eligibleForDiscount = true;"
+    - "person.remarks = '高龄优惠资格';"
+    - "System.out.println('[MVEL-YAML] ' + person.name + ' 享受高龄优惠');"
+
+# 规则4: 青年组分类
+- name: "YouthGroupRule"
+  description: "18-35岁划分为青年组"
+  priority: 4
+  condition: "person.age >= 18 && person.age <= 35"
+  actions:
+    - "person.group = '青年组';"
+    - "System.out.println('[MVEL-YAML] ' + person.name + ' 分配到青年组');"
+
+# 规则5: 中年组分类
+- name: "MiddleAgeGroupRule"
+  description: "36-59岁划分为中年组"
+  priority: 5
+  condition: "person.age >= 36 && person.age <= 59"
+  actions:
+    - "person.group = '中年组';"
+    - "System.out.println('[MVEL-YAML] ' + person.name + ' 分配到中年组');"

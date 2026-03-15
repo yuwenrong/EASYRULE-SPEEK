@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: easyrule-demo
+
+# Easy Rules 配置
+easy-rules:
+  # 规则引擎配置
+  engine:
+    # 规则优先级阈值，低于此值的规则不会执行
+    priority-threshold: 0
+    # 是否跳过未匹配的规则
+    skip-on-first-applied-rule: false
+    # 是否在第一个未匹配的规则处停止
+    skip-on-first-non-triggered-rule: false
+    # 是否在第一个失败的规则处停止
+    skip-on-first-failed-rule: false
+  # 规则配置
+  rules:
+    # 是否从配置文件加载规则
+    enabled: true
+
+logging:
+  level:
+    org.jeasy.rules: DEBUG
+    com.example.easyrules: DEBUG
